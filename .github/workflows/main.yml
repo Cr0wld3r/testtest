@@ -1,0 +1,22 @@
+# This is our very first CI pipeline.
+# It runs on GitHub's cloud machine - we don't install anything.
+name: Hello CI
+
+# Trigger: run this workflow every time we push code to the repo.
+on: [push]
+
+jobs:
+  say-hello:
+    # Run on a fresh Ubuntu machine provided by GitHub (free).
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print a greeting
+        run: echo "Hello CI - pipeline dau tien cua toi da chay!"
+
+      - name: Show the date
+        run: date
+
+      - name: A tiny fake test
+        run: |
+          echo "Running a pretend test..."
+          echo "Test passed!"
