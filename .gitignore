@@ -1,0 +1,18 @@
+# ignore file has specific extension
+*.env
+*.log
+# ignore files by specific directory's name
+node_modules/
+build/
+xcuserdata/ ## XCode's User settings
+
+# ignore file by specific name, directory's name.
+# In fact, if you make file with name .npm or .env, Git also ignore them.
+.npm
+.env
+
+# ignore file in specific directory from ROOT.
+/.npm/
+
+# ignore file's name with "png" postfix and dir-path with "fastlane/screenshots/"
+fastlane/screenshots/**/*.png
