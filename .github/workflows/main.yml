@@ -1,22 +1,15 @@
-# This is our very first CI pipeline.
-# It runs on GitHub's cloud machine - we don't install anything.
-name: Hello CI
+# .github/workflows/ci.yml
+name: CI Pipeline
 
-# Trigger: run this workflow every time we push code to the repo.
-on: [push]
+# Chay khi co push hoac mo pull request
+on: [push, pull_request]
 
 jobs:
-  say-hello:
-    # Run on a fresh Ubuntu machine provided by GitHub (free).
-    runs-on: ubuntu-latest
+  test:
+    runs-on: ubuntu-latest          # may ao Linux do GitHub cap
     steps:
-      - name: Print a greeting
-        run: echo "Hello CI - pipeline dau tien cua toi da chay!"
+      - name: Checkout code
+        uses: actions/checkout@v4    # keo code cua repo ve may ao
 
-      - name: Show the date
-        run: date
-
-      - name: A tiny fake test
-        run: |
-          echo "Running a pretend test..."
-          echo "Test passed!"
+      - name: Run a test step
+        run: echo "Day la buoc test dau tien trong CI/CD"
